@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flores para Helen - 21 de Septiembre</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Open+Sans&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(to bottom, #87CEEB, #E0F7FA);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            color: #2E7D32;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+        }
+        
+        header {
+            margin: 20px 0;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #FF6B00;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            color: #2E7D32;
+            margin-bottom: 15px;
+        }
+        
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            max-width: 700px;
+            margin: 0 auto 20px;
+        }
+        
+        .message-box {
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dedication {
+            font-style: italic;
+            font-size: 1.3rem;
+            color: #D84315;
+            margin-top: 20px;
+        }
+        
+        .flower-garden {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            margin: 30px 0;
+            overflow: hidden;
+            border-radius: 15px;
+            background: rgba(141, 195, 75, 0.2);
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        button:hover {
+            background-color: #2E7D32;
+            transform: translateY(-3px);
+        }
+        
+        footer {
+            margin-top: 30px;
+            padding: 15px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        /* Animaciones de flores */
+        .flower {
+            position: absolute;
+            transition: transform 2s ease-in-out;
+        }
+        
+        .petals {
+            position: relative;
+            width: 60px;
+            height: 60px;
+            animation: bloom 4s infinite alternate ease-in-out;
+        }
+        
+        .petal {
+            position: absolute;
+            width: 20px;
+            height: 40px;
+            background-color: #FFEB3B;
+            border-radius: 50%;
+            transform-origin: bottom center;
+        }
+        
+        .center {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #FF9800;
+            border-radius: 50%;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+        }
+        
+        .stem {
+            position: absolute;
+            width: 4px;
+            height: 80px;
+            background-color: #4CAF50;
+            top: 60px;
+            left: 28px;
+            z-index: -1;
+        }
+        
+        .leaf {
+            position: absolute;
+            width: 15px;
+            height: 10px;
+            background-color: #8BC34A;
+            border-radius: 50%;
+            top: 90px;
+            left: 20px;
+            transform: rotate(-30deg);
+        }
+        
+        @keyframes bloom {
+            0% { transform: scale(1) rotate(0deg); }
+            100% { transform: scale(1.1) rotate(5deg); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.5rem; }
+            .flower-garden { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Flores Amarillas para Helen</h1>
+            <h2>¡Feliz 21 de Septiembre!</h2>
+            <p>En este día especial, te envio un campo de flores amarillas para alegrar tu primavera</p>
+        </header>
+        
+        <div class="message-box">
+            <p>Las flores amarillas simbolizan amistad, alegría y felicidad. Por eso quiero regalarte este jardín virtual, para recordarte lo especial que eres.</p>
+            <p class="dedication">Para Helen, con cariño en este 21 de septiembre</p>
+        </div>
+        
+        <div class="flower-garden" id="garden">
+            <!-- Las flores se generarán con JavaScript -->
+        </div>
+        
+        <div class="controls">
+            <button id="drawMore">Más Flores</button>
+            <button id="reset">Reiniciar</button>
+            <button id="animate">Animarlas</button>
+        </div>
+        
+        <footer>
+            <p>Creado con ❤️ para Helen - 21 de Septiembre</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const garden = document.getElementById('garden');
+            const flowers = [];
+            
+            // Función para crear una flor
+            function createFlower(x, y, size) {
+                const flower = document.createElement('div');
+                flower.className = 'flower';
+                flower.style.left = x + 'px';
+                flower.style.top = y + 'px';
+                flower.style.transform = `scale(${size})`;
+                
+                const petals = document.createElement('div');
+                petals.className = 'petals';
+                
+                // Crear pétalos
+                for (let i = 0; i < 8; i++) {
+                    const petal = document.createElement('div');
+                    petal.className = 'petal';
+                    petal.style.transform = `rotate(${i * 45}deg) translateX(10px)`;
+                    petals.appendChild(petal);
+                }
+                
+                const center = document.createElement('div');
+                center.className = 'center';
+                
+                const stem = document.createElement('div');
+                stem.className = 'stem';
+                
+                const leaf = document.createElement('div');
+                leaf.className = 'leaf';
+                
+                flower.appendChild(petals);
+                flower.appendChild(center);
+                flower.appendChild(stem);
+                flower.appendChild(leaf);
+                
+                garden.appendChild(flower);
+                
+                return flower;
+            }
+            
+            // Crear flores iniciales
+            function createInitialFlowers() {
+                garden.innerHTML = '';
+                flowers.length = 0;
+                
+                for (let i = 0; i < 21; i++) {
+                    const x = Math.random() * (garden.offsetWidth - 100) + 20;
+                    const y = Math.random() * (garden.offsetHeight - 150) + 20;
+                    const size = Math.random() * 0.7 + 0.7;
+                    
+                    const flower = createFlower(x, y, size);
+                    flowers.push(flower);
+                    
+                    // Animación flotante
+                    if (i % 3 === 0) {
+                        flower.style.animation = `float ${4 + Math.random() * 3}s infinite ease-in-out`;
+                        flower.style.animationDelay = `${Math.random() * 2}s`;
+                    }
+                }
+            }
+            
+            // Añadir más flores
+            document.getElementById('drawMore').addEventListener('click', function() {
+                for (let i = 0; i < 5; i++) {
+                    const x = Math.random() * (garden.offsetWidth - 100) + 20;
+                    const y = Math.random() * (garden.offsetHeight - 150) + 20;
+                    const size = Math.random() * 0.7 + 0.7;
+                    
+                    const flower = createFlower(x, y, size);
+                    flowers.push(flower);
+                }
+            });
+            
+            // Reiniciar flores
+            document.getElementById('reset').addEventListener('click', createInitialFlowers);
+            
+            // Animarlas
+            document.getElementById('animate').addEventListener('click', function() {
+                flowers.forEach(flower => {
+                    flower.style.animation = `float ${4 + Math.random() * 3}s infinite ease-in-out`;
+                    flower.style.animationDelay = `${Math.random() * 2}s`;
+                });
+            });
+            
+            // Inicializar
+            createInitialFlowers();
+            
+            // Ajustar cuando cambia el tamaño de la ventana
+            window.addEventListener('resize', createInitialFlowers);
+        });
+    </script>
+</body>
+</html>
